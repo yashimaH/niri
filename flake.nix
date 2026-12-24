@@ -242,6 +242,11 @@
             }
           );
 
+          # AI 専用の niri をヘッドレスで動かす起動スクリプト (ai-background-operation-plan.md を参照)
+          # すぐ試せるように、既定ではビルド済みの nixpkgs の niri を使う
+          # このリポジトリの niri で動かすには ai-desk.override { inherit niri; } とする
+          ai-desk = nixpkgsFor.${system}.callPackage ./contrib/ai-desk/package.nix { };
+
           default = niri;
         }
       );
