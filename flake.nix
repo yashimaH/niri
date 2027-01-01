@@ -246,6 +246,15 @@
         }
       );
 
+      # VM tests that drive niri with real key presses; see nix/tests/README.md.
+      #
+      # They live here rather than in `checks` because each one boots a VM and needs KVM, which would
+      # make a plain `nix flake check` slow or impossible on many machines.
+      legacyPackages.x86_64-linux.vmTests = import ./nix/tests {
+        pkgs = nixpkgsFor.x86_64-linux;
+        inherit (self.packages.x86_64-linux) niri;
+      };
+
       overlays.default = final: _: {
         niri = final.callPackage niri-package { };
       };
